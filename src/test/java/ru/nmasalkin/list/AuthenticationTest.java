@@ -1,0 +1,59 @@
+package ru.nmasalkin.list;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+class AuthenticationTest extends WebTest {
+    @Autowired PasswordEncoder passwords;
+
+    @Test
+    void registrationStoresSaltedHashAndRejectsDuplicate() throws Exception {
+        var user = new Client();
+        mvc.perform(user.registration(user.login, user.password)).andExpect(status().isCreated());
+        var hash = db.queryForObject("SELECT password_hash FROM accounts WHERE login = ?", String.class, user.login);
+        assertThat(hash).isNotEqualTo(user.password);
+        assertThat(passwords.matches(user.password, hash)).isTrue();
+        mvc.perform(user.registration(" " + user.login.toUpperCase() + " ", user.password))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void rejectsBlankPasswordAndInvalidLogin() throws Exception {
+        var user = new Client();
+        mvc.perform(user.registration(user.login, "")).andExpect(status().isBadRequest());
+        mvc.perform(user.registration(user.login, " ".repeat(9))).andExpect(status().isBadRequest());
+        mvc.perform(user.registration("-#", user.password)).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void wrongPasswordDoesNotOpenSession() throws Exception {
+        var user = new Client();
+        mvc.perform(user.registration(user.login, user.password)).andExpect(status().isCreated());
+        mvc.perform(user.signIn(user.login, unique())).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/session").session(user.session)).andExpect(jsonPath("$.login").isEmpty());
+    }
+
+    @Test
+    void currentUserAndLogout() throws Exception {
+        var user = authorized();
+        mvc.perform(get("/api/session").session(user.session))
+                .andExpect(jsonPath("$.login").value(user.login))
+                .andExpect(jsonPath("$.password").doesNotExist());
+        mvc.perform(user.mutate(post("/api/logout"))).andExpect(status().isNoContent());
+        assertThat(user.session.isInvalid()).isTrue();
+        mvc.perform(get("/api/notes")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void protectedPathsRequireAuthenticationAndWritesRequireCsrf() throws Exception {
+        mvc.perform(get("/api/notes")).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/register")).andExpect(status().isForbidden());
+        var user = new Client();
+        mvc.perform(user.mutate(post("/api/notes"))).andExpect(status().isUnauthorized());
+    }
+}
