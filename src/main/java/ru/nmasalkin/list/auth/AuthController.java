@@ -15,7 +15,7 @@ class AuthController {
     }
 
     record Session(String login, String csrf) {}
-    record Registration(String login, String password) {}
+    record Registration(String login, String password, boolean examples) {}
 
     @GetMapping("/session")
     Session session(@AuthenticationPrincipal Account account, CsrfToken token) {
@@ -25,6 +25,6 @@ class AuthController {
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     void register(@RequestBody Registration input) {
-        accounts.create(input.login(), input.password());
+        accounts.create(input.login(), input.password(), input.examples());
     }
 }

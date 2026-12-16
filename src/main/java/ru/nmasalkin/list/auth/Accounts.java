@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.nmasalkin.list.ApiProblem;
+import ru.nmasalkin.list.notes.Notes;
 
 import java.util.Locale;
 import java.util.UUID;
@@ -18,7 +19,10 @@ class Accounts implements UserDetailsService {
     private final JdbcTemplate db;
     private final PasswordEncoder passwords;
 
-    Accounts(JdbcTemplate db, PasswordEncoder passwords) {
+    private final Notes notes;
+
+    Accounts(JdbcTemplate db, PasswordEncoder passwords, Notes notes) {
+        this.notes = notes;
         this.db = db;
         this.passwords = passwords;
     }
@@ -36,7 +40,7 @@ class Accounts implements UserDetailsService {
     }
 
     @Transactional
-    public UUID create(String login, String password) {
+    public UUID create(String login, String password, boolean examples) {
         String name = normalize(login);
         if (!name.matches("[a-zа-яё0-9][a-zа-яё0-9._-]{2,31}")) {
             throw new ApiProblem(HttpStatus.BAD_REQUEST,
@@ -52,6 +56,7 @@ class Accounts implements UserDetailsService {
         } catch (DuplicateKeyException duplicate) {
             throw new ApiProblem(HttpStatus.CONFLICT, "Этот логин уже занят. Выберите другой.");
         }
+        if (examples) notes.addExamples(id);
         return id;
     }
 }
