@@ -18,7 +18,6 @@ import java.util.UUID;
 class Accounts implements UserDetailsService {
     private final JdbcTemplate db;
     private final PasswordEncoder passwords;
-
     private final Notes notes;
 
     Accounts(JdbcTemplate db, PasswordEncoder passwords, Notes notes) {
@@ -44,10 +43,14 @@ class Accounts implements UserDetailsService {
         String name = normalize(login);
         if (!name.matches("[a-zа-яё0-9][a-zа-яё0-9._-]{2,31}")) {
             throw new ApiProblem(HttpStatus.BAD_REQUEST,
-                    "Логин: от 3 до 32 символов. Начните с буквы или цифры.");
+                    "Логин: от 3 до 32 символов. Используйте русские или латинские буквы, цифры, "
+                    + "точку, дефис и подчёркивание. Начните с буквы или цифры.");
         }
-        if (password == null || password.isBlank() || password.length() < 8 || password.length() > 128) {
+        if (password == null || password.length() < 8 || password.length() > 128) {
             throw new ApiProblem(HttpStatus.BAD_REQUEST, "Пароль должен содержать от 8 до 128 символов.");
+        }
+        if (password.isBlank()) {
+            throw new ApiProblem(HttpStatus.BAD_REQUEST, "Пароль не может состоять только из пробелов.");
         }
         UUID id = UUID.randomUUID();
         try {

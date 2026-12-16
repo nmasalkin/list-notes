@@ -26,7 +26,17 @@ class AuthenticationTest extends WebTest {
     void rejectsBlankPasswordAndInvalidLogin() throws Exception {
         var user = new Client();
         mvc.perform(user.registration(user.login, "")).andExpect(status().isBadRequest());
-        mvc.perform(user.registration(user.login, " ".repeat(9))).andExpect(status().isBadRequest());
+        mvc.perform(user.registration(user.login, " ".repeat(9))).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Пароль не может состоять только из пробелов."));
+    }
+
+    @Test
+    void invalidLoginExplainsAllowedSymbols() throws Exception {
+        var user = new Client();
+        mvc.perform(user.registration("ника!", user.password)).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value(
+                        "Логин: от 3 до 32 символов. Используйте русские или латинские буквы, цифры, "
+                        + "точку, дефис и подчёркивание. Начните с буквы или цифры."));
         mvc.perform(user.registration("-#", user.password)).andExpect(status().isBadRequest());
     }
 
