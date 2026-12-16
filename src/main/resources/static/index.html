@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbf9">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <title>Лист · Личные заметки</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.8 4.8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8m-9 4h4"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5m5-13 5 5-5 5m5-5H9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><path d="m3 3 18 18M6 6c-2 2-4 6-4 6s4 7 10 7c2 0 4-1 5-2m4-3 1-2s-4-7-10-7l-2 .2M9 10a3 3 0 0 0 4 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+  </svg>
+
+  <div id="boot" class="boot" role="status">
+    <img src="/mark.svg" alt="" width="42" height="42">
+    <span id="boot-message">Загрузка…</span>
+    <button id="retry" class="button" type="button" hidden>Повторить</button>
+    <noscript>Для работы «Листа» включите JavaScript.</noscript>
+  </div>
+
+  <main id="account" class="auth" hidden>
+    <div class="auth-page">
+      <div class="brand"><img src="/mark.svg" alt="">Лист</div>
+      <section class="auth-content" aria-labelledby="account-title" data-enter>
+        <h1 id="account-title">Вход</h1>
+        <p id="account-copy" class="auth-copy">Ваши заметки, папки и теги в одном месте.</p>
+        <form id="account-form">
+          <label for="login">Логин</label>
+          <input id="login" name="login" type="text" required maxlength="32" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" placeholder="Например, nikita">
+          <small id="login-help" hidden>3–32 символа: буквы, цифры, точка, дефис или подчёркивание.</small>
+          <label for="password">Пароль</label>
+          <div class="input-wrap">
+            <input id="password" name="password" type="password" required maxlength="128"
+                   autocomplete="current-password" placeholder="Введите пароль">
+            <button type="button" class="icon" id="reveal" aria-label="Показать пароль" aria-pressed="false">
+              <svg><use href="#i-eye"/></svg>
+            </button>
+          </div>
+          <label class="examples" id="examples-row" hidden>
+            <input id="examples" type="checkbox">Добавить три примера заметок
+          </label>
+          <p id="account-error" class="error" role="alert" hidden></p>
+          <button type="submit" id="account-submit" class="button">
+            <span id="account-action">Войти</span><svg><use href="#i-arrow"/></svg>
+          </button>
+        </form>
+        <p class="switch"><span id="switch-copy">Нет аккаунта?</span>
+          <button id="switch" class="text-btn" type="button">Зарегистрироваться</button>
+        </p>
+      </section>
+    </div>
+    <div class="auth-art" aria-hidden="true">
+      <img src="/stationery.svg" alt="">
+    </div>
+  </main>
+
+  <div id="workspace" class="workspace" hidden>
+    <button type="button" id="scrim" tabindex="-1" aria-label="Закрыть меню" hidden></button>
+    <aside id="sidebar" aria-label="Разделы">
+      <div class="brand"><img src="/mark.svg" alt="">Лист
+        <button id="close-menu" type="button" class="icon mobile" aria-label="Закрыть меню">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <nav>
+        <button id="active" class="nav-item" type="button">
+          <svg><use href="#i-notes"/></svg>Все заметки<span id="active-count" class="count"></span>
+        </button>
+        <button id="archive" class="nav-item" type="button">
+          <svg><use href="#i-archive"/></svg>Архив<span id="archive-count" class="count"></span>
+        </button>
+        <section id="folder-section" hidden>
+          <h2>Папки</h2><div id="folders"></div>
+        </section>
+        <section id="tag-section" hidden>
+          <h2>Теги</h2><div id="tags"></div>
+        </section>
+      </nav>
+      <div class="identity">
+        <span id="avatar"></span><span id="current-user"></span>
+        <button type="button" class="icon" id="logout" title="Выйти" aria-label="Выйти из аккаунта">
+          <svg><use href="#i-exit"/></svg>
+        </button>
+      </div>
+    </aside>
+    <main id="desk">
+      <header class="toolbar">
+        <button id="open-menu" type="button" class="icon mobile" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+        <div class="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="Поиск по заметкам" aria-label="Поиск по заметкам">
+        </div>
+        <button type="button" id="new-note" class="button" aria-label="Новая заметка">
+          <svg><use href="#i-plus"/></svg><span>Новая заметка</span>
+        </button>
+      </header>
+      <div class="heading">
+        <h1 id="section-title">Все заметки</h1>
+        <button type="button" id="reset-filter" class="text-btn" hidden>Сбросить фильтры</button>
+      </div>
+      <section id="feedback" role="alert" hidden>
+        <span></span><button class="text-btn" id="refresh" type="button">Обновить</button>
+      </section>
+      <div id="notes" aria-live="polite"></div>
+      <section id="empty" hidden>
+        <div class="empty-art" aria-hidden="true"><div></div></div>
+        <h2 id="empty-title"></h2>
+        <p id="empty-copy"></p>
+        <button type="button" id="empty-action" class="text-btn"></button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="editor-form">
+      <header>
+        <h2 id="editor-heading">Новая заметка</h2>
+        <button class="icon" id="close-editor" type="button" aria-label="Закрыть редактор">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <label class="sr" for="note-title">Заголовок</label>
+      <input id="note-title" name="title" placeholder="Заголовок" maxlength="120" required autofocus>
+      <label class="sr" for="body">Текст заметки</label>
+      <textarea id="body" name="body" placeholder="Напишите что-нибудь…" maxlength="20000"></textarea>
+      <div id="metadata">
+        <label><svg><use href="#i-folder"/></svg>Папка
+          <input id="folder" name="folder" list="suggestions" maxlength="48" autocomplete="off" placeholder="Без папки">
+          <datalist id="suggestions"></datalist>
+        </label>
+        <label><svg><use href="#i-tag"/></svg>Теги
+          <input id="note-tags" name="tags" maxlength="280" autocomplete="off" placeholder="Через запятую">
+        </label>
+      </div>
+      <p class="error" id="editor-error" role="alert" hidden></p>
+      <footer>
+        <button id="archive-action" class="soft-btn" type="button"><svg><use href="#i-archive"/></svg>В архив</button>
+        <button id="delete" class="soft-btn danger" type="button"><svg><use href="#i-trash"/></svg>Удалить</button>
+        <button id="restore" class="button" type="button"><svg><use href="#i-back"/></svg>Вернуть</button>
+        <button id="save" class="button" type="submit">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

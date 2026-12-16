@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 900" fill="none">
+  <defs>
+    <linearGradient id="oak" x2="1" y2="1">
+      <stop stop-color="#f0ddbf"/><stop offset=".46" stop-color="#e4c69f"/><stop offset="1" stop-color="#d4ae81"/>
+    </linearGradient>
+    <linearGradient id="page" x2=".95" y2=".7">
+      <stop stop-color="#fffef8"/><stop offset="1" stop-color="#f3f0e5"/>
+    </linearGradient>
+    <linearGradient id="pen">
+      <stop stop-color="#161714"/><stop offset=".24" stop-color="#474541"/><stop offset=".56" stop-color="#252520"/><stop offset="1" stop-color="#0e0e0c"/>
+    </linearGradient>
+    <linearGradient id="tape" x2="1" y2=".1">
+      <stop stop-color="#ab8258"/><stop offset=".4" stop-color="#deb990"/><stop offset="1" stop-color="#b88d64"/>
+    </linearGradient>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.15" fill="#8f8878" opacity=".27"/>
+    </pattern>
+    <filter id="fibres" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence baseFrequency=".17 .004" numOctaves="3" type="fractalNoise" seed="12"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="shadow" x="-60%" y="-40%" width="240%" height="210%">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+    <filter id="shade" x="-90%" y="-40%" width="260%" height="200%">
+      <feGaussianBlur stdDeviation="4.3"/>
+    </filter>
+    <clipPath id="window"><circle cx="327" cy="504" r="121"/></clipPath>
+  </defs>
+  <rect width="740" height="900" fill="url(#oak)"/>
+  <rect width="740" height="900" filter="url(#fibres)" opacity=".21" style="mix-blend-mode:multiply"/>
+  <path d="M109 0v900M625 0v900" stroke="#9e734c" opacity=".21"/>
+  <path d="M111 0v900M627 0v900" stroke="#fff9ed" opacity=".4"/>
+  <g transform="rotate(-9 332 451)">
+    <rect x="141" y="212" width="410" height="565" rx="13" fill="#352915" filter="url(#shadow)" opacity=".41"/>
+    <rect x="123" y="184" width="416" height="565" rx="12" fill="#1e1e1b"/>
+    <path d="M137 177h386q10 0 10 10v540q0 12-10 12H137Z" fill="#cabea7"/>
+    <path d="M139 733h382q10 0 10-10V203M139 736h384q10 0 10-10V204" stroke="#f9f2de" opacity=".8"/>
+    <rect x="123" y="170" width="407" height="560" rx="10" fill="url(#page)"/>
+    <rect x="145" y="190" width="365" height="520" rx="3" fill="url(#grid)"/>
+    <path d="M131 171h22v558h-22q-9 0-9-9V180q0-9 9-9" fill="#242421"/>
+    <path d="M156 171v558" stroke="#bcb8af"/>
+    <path d="M485 170h19v563h-19z" fill="#282722"/>
+    <path d="M488 170v562m13-562v562" stroke="#5d5a50" stroke-dasharray="2 2" opacity=".5"/>
+    <path d="M214 312c71 5 105 3 218-10" stroke="#191916" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="322" y="287" font-family="Georgia, serif" font-style="italic" font-size="54" letter-spacing="-2" text-anchor="middle" fill="#22211e">Заметки</text>
+    <g clip-path="url(#window)">
+      <circle cx="327" cy="504" r="121" fill="#e3c9a7"/>
+      <circle cx="367" cy="447" r="30" fill="#faf6e9"/>
+      <path d="M184 521c57 1 100-89 147-55 54 41 82 48 137-3v191H178Z" fill="#af9575"/>
+      <path d="M174 585c41-54 57-24 118-63s120-31 160-5l13 148H181Z" fill="#f3e8d6"/>
+      <path d="M193 628q48-59 101-64t78-25q40-32 89-11v116Z" fill="#292923"/>
+      <path d="M182 556c90-75 162 44 259 25v69H196Z" fill="#4a493d"/>
+      <path d="m254 436 7-23 7 23h-4l8 13h-6l9 14h-12v14h-4v-14h-12l9-14h-6l8-13Z" fill="#444335" transform="translate(-8 68)"/>
+      <path d="m254 436 7-23 7 23h-4l8 13h-6l9 14h-12v14h-4v-14h-12l9-14h-6l8-13Z" fill="#444335" transform="translate(52 154) scale(.8)"/>
+    </g>
+    <path d="M222 687h192" stroke="#b8af9e" stroke-width="1"/>
+    <path d="M409 738v55l-11-8-10 9v-56" fill="url(#tape)"/>
+  </g>
+  <g transform="rotate(12 620 534)">
+    <path d="M617 302h21v388l-11 60-10-60Z" fill="#352915" opacity=".45" filter="url(#shade)" transform="translate(10 13)"/>
+    <rect x="611" y="292" width="23" height="397" rx="4" fill="url(#pen)"/>
+    <rect x="612" y="307" width="21" height="4" fill="url(#tape)"/>
+    <rect x="611" y="414" width="23" height="3" fill="url(#tape)"/>
+    <path d="M615 313v82q0 9 4 0v-82" fill="#979080"/>
+    <path d="M611 687h23l-11.5 54Z" fill="url(#pen)"/>
+    <path d="m620 729 2.5 13 2.5-13Z" fill="#b38e60"/>
+  </g>
+</svg>
