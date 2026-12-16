@@ -11,6 +11,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class LabelFilterTest extends WebTest {
     @Test
+    void maximumFolderLengthAllowsTheExpandedLowercaseKey() throws Exception {
+        var user = authorized();
+        String folder = "İ".repeat(48);
+        mvc.perform(user.json(post("/api/notes"), Map.of("title", "Запись", "folder", folder)))
+                .andExpect(status().isCreated());
+        mvc.perform(get("/api/notes").session(user.session).param("folder", folder))
+                .andExpect(jsonPath("$.notes[0].folder").value(folder));
+    }
+
+    @Test
     void filterChoicesUseTheSameUnicodeKeysAsStorageAndLookup() throws Exception {
         var user = authorized();
         var names = List.of("Işık", "ışık");
