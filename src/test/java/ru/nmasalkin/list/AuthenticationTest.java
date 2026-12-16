@@ -1,8 +1,13 @@
 package ru.nmasalkin.list;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -57,6 +62,16 @@ class AuthenticationTest extends WebTest {
         mvc.perform(user.mutate(post("/api/logout"))).andExpect(status().isNoContent());
         assertThat(user.session.isInvalid()).isTrue();
         mvc.perform(get("/api/notes")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void authenticatedSessionWithoutUserRoleIsForbidden() throws Exception {
+        // A test principal without ROLE_USER must not reach the notes controller.
+        var context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(unique(), null, List.of()));
+        mvc.perform(get("/api/notes")
+                .sessionAttr(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context))
+                .andExpect(status().isForbidden());
     }
 
     @Test
