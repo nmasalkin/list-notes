@@ -20,8 +20,8 @@ public class Notes {
     @Transactional(readOnly = true)
     public Feed list(UUID owner, String query, String folder, String tag, boolean archived) {
         var all = store.all(owner);
-        var folders = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-        var tags = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        var folders = new TreeSet<>(Comparator.comparing(NoteInput::key));
+        var tags = new TreeSet<>(Comparator.comparing(NoteInput::key));
         var matches = new ArrayList<Note>();
         int archivedCount = 0;
         String q = NoteInput.key(query);
